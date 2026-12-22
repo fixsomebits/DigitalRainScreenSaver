@@ -1,0 +1,183 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// DigitalRainScreenSaver - Copyright (c) 2026 Markus Debus
+// See LICENSE and NOTICE for details.
+
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APPICON ICON "DigitalRainScreenSaver.ico"
+
+1 RT_MANIFEST "DigitalRainScreenSaver.manifest"
+
+STRINGTABLE
+BEGIN
+    IDS_DESCRIPTION "DigitalRainScreenSaver"
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION FSBM_VERSION_MAJOR,FSBM_VERSION_MINOR,FSBM_VERSION_PATCH,FSBM_VERSION_BUILD
+ PRODUCTVERSION FSBM_VERSION_MAJOR,FSBM_VERSION_MINOR,FSBM_VERSION_PATCH,FSBM_VERSION_BUILD
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "fixsomebits"
+            VALUE "FileDescription", "FixSomeBits DigitalRainScreenSaver - Digital rain screen saver"
+            VALUE "FileVersion", FSBM_VERSION_STRING
+            VALUE "InternalName", "DigitalRainScreenSaver"
+            VALUE "LegalCopyright", "(c) 2026 Markus Debus"
+            VALUE "OriginalFilename", "DigitalRainScreenSaver.scr"
+            VALUE "ProductName", "FixSomeBits DigitalRainScreenSaver"
+            VALUE "ProductVersion", FSBM_VERSION_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+IDD_CONFIG DIALOGEX 0, 0, 564, 313
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "FixSomeBits DigitalRainScreenSaver Settings"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Appearance", IDC_GRP_APPEARANCE, 7, 7, 218, 161
+    LTEXT           "Color:", IDC_LBL_COLOR, 14, 22, 60, 8
+    COMBOBOX        IDC_COLOR_PRESET, 76, 20, 142, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_COLOR_SWATCH, 76, 37, 88, 12, SS_NOTIFY | WS_BORDER
+    PUSHBUTTON      "Pick...", IDC_COLOR_CUSTOM, 168, 36, 50, 14
+    LTEXT           "Characters:", IDC_LBL_CHARS, 14, 56, 60, 8
+    COMBOBOX        IDC_CHARSET, 76, 54, 142, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Mirrored characters (as in the film)", IDC_MIRRORED, 14, 71, 204, 10
+    AUTOCHECKBOX    "Bright leading characters", IDC_BRIGHT_HEADS, 14, 84, 204, 10
+    AUTOCHECKBOX    "Bold characters", IDC_BOLD, 14, 97, 204, 10
+    LTEXT           "Character size:", IDC_LBL_SIZE, 14, 114, 60, 8
+    CONTROL         "", IDC_CHARSIZE, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 72, 111, 124, 15
+    RTEXT           "20", IDC_CHARSIZE_VAL, 196, 114, 22, 8
+    LTEXT           "Glow:", IDC_LBL_GLOW, 14, 131, 60, 8
+    CONTROL         "", IDC_GLOW, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 72, 128, 124, 15
+    RTEXT           "6", IDC_GLOW_VAL, 196, 131, 22, 8
+    LTEXT           "Monitors:", IDC_LBL_MONITOR, 14, 150, 60, 8
+    COMBOBOX        IDC_MONITOR, 76, 148, 142, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "Animation", IDC_GRP_ANIM, 7, 172, 218, 82
+    LTEXT           "Speed:", IDC_LBL_SPEED, 14, 187, 60, 8
+    CONTROL         "", IDC_SPEED, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 72, 184, 124, 15
+    RTEXT           "15", IDC_SPEED_VAL, 196, 187, 22, 8
+    LTEXT           "Density:", IDC_LBL_DENSITY, 14, 203, 60, 8
+    CONTROL         "", IDC_DENSITY, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 72, 200, 124, 15
+    RTEXT           "6", IDC_DENSITY_VAL, 196, 203, 22, 8
+    LTEXT           "Trail length:", IDC_LBL_TRAIL, 14, 219, 60, 8
+    CONTROL         "", IDC_TRAIL, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 72, 216, 124, 15
+    RTEXT           "5", IDC_TRAIL_VAL, 196, 219, 22, 8
+    LTEXT           "Char. changes:", IDC_LBL_CHANGES, 14, 235, 60, 8
+    CONTROL         "", IDC_MUTATION, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 72, 232, 124, 15
+    RTEXT           "4", IDC_MUTATION_VAL, 196, 235, 22, 8
+
+    GROUPBOX        "Language", IDC_GRP_LANGUAGE, 7, 258, 218, 29
+    COMBOBOX        IDC_LANGUAGE, 14, 269, 204, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "Effects", IDC_GRP_EFFECTS, 232, 7, 325, 40
+    AUTOCHECKBOX    "Color gradient", IDC_FX_GRADIENT, 239, 19, 104, 10
+    AUTOCHECKBOX    "Afterglow", IDC_FX_AFTERGLOW, 347, 19, 104, 10
+    AUTOCHECKBOX    "Depth (3 layers)", IDC_FX_DEPTH, 455, 19, 98, 10
+    AUTOCHECKBOX    "Glints", IDC_FX_GLINTS, 239, 32, 104, 10
+    AUTOCHECKBOX    "Film grain", IDC_FX_GRAIN, 347, 32, 104, 10
+    AUTOCHECKBOX    "Smooth motion", IDC_FX_SMOOTH, 455, 32, 98, 10
+
+    GROUPBOX        "Falling messages", IDC_GRP_FALLING, 232, 51, 159, 236
+    AUTOCHECKBOX    "Show", IDC_MSG_ENABLE, 239, 64, 96, 10
+    PUSHBUTTON      "Templates", IDC_MSG_TEMPLATES, 338, 62, 46, 13
+    LTEXT           "Frequency:", IDC_LBL_MSG_FREQ, 239, 81, 42, 8
+    CONTROL         "", IDC_MSG_FREQ, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 280, 78, 72, 15
+    RTEXT           "", IDC_MSG_FREQ_VAL, 352, 81, 32, 8
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 0, 239, 113, 10, 10
+    RTEXT           "1", -1, 249, 114, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 0, 261, 112, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 1, 239, 127, 10, 10
+    RTEXT           "2", -1, 249, 128, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 1, 261, 126, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 2, 239, 141, 10, 10
+    RTEXT           "3", -1, 249, 142, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 2, 261, 140, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 3, 239, 155, 10, 10
+    RTEXT           "4", -1, 249, 156, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 3, 261, 154, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 4, 239, 169, 10, 10
+    RTEXT           "5", -1, 249, 170, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 4, 261, 168, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 5, 239, 183, 10, 10
+    RTEXT           "6", -1, 249, 184, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 5, 261, 182, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 6, 239, 197, 10, 10
+    RTEXT           "7", -1, 249, 198, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 6, 261, 196, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 7, 239, 211, 10, 10
+    RTEXT           "8", -1, 249, 212, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 7, 261, 210, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 8, 239, 225, 10, 10
+    RTEXT           "9", -1, 249, 226, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 8, 261, 224, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_MSG_ON_FIRST + 9, 239, 239, 10, 10
+    RTEXT           "10", -1, 249, 240, 10, 8
+    EDITTEXT        IDC_MSG_FIRST + 9, 261, 238, 123, 12, ES_AUTOHSCROLL
+    LTEXT           "", IDC_HINT_FALLING, 239, 254, 140, 31
+
+    GROUPBOX        "Large messages", IDC_GRP_LARGE, 398, 51, 159, 236
+    AUTOCHECKBOX    "Show", IDC_LARGE_ENABLE, 405, 64, 96, 10
+    PUSHBUTTON      "Templates", IDC_LARGE_TEMPLATES, 504, 62, 46, 13
+    LTEXT           "Frequency:", IDC_LBL_LARGE_FREQ, 405, 81, 42, 8
+    CONTROL         "", IDC_LARGE_FREQ, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 446, 78, 72, 15
+    RTEXT           "", IDC_LARGE_FREQ_VAL, 518, 81, 32, 8
+    LTEXT           "Duration:", IDC_LBL_LARGE_DUR, 405, 96, 42, 8
+    CONTROL         "", IDC_LARGE_DUR, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 446, 93, 72, 15
+    RTEXT           "", IDC_LARGE_DUR_VAL, 518, 96, 32, 8
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 0, 405, 113, 10, 10
+    RTEXT           "1", -1, 415, 114, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 0, 427, 112, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 1, 405, 127, 10, 10
+    RTEXT           "2", -1, 415, 128, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 1, 427, 126, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 2, 405, 141, 10, 10
+    RTEXT           "3", -1, 415, 142, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 2, 427, 140, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 3, 405, 155, 10, 10
+    RTEXT           "4", -1, 415, 156, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 3, 427, 154, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 4, 405, 169, 10, 10
+    RTEXT           "5", -1, 415, 170, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 4, 427, 168, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 5, 405, 183, 10, 10
+    RTEXT           "6", -1, 415, 184, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 5, 427, 182, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 6, 405, 197, 10, 10
+    RTEXT           "7", -1, 415, 198, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 6, 427, 196, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 7, 405, 211, 10, 10
+    RTEXT           "8", -1, 415, 212, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 7, 427, 210, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 8, 405, 225, 10, 10
+    RTEXT           "9", -1, 415, 226, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 8, 427, 224, 123, 12, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "", IDC_LARGE_ON_FIRST + 9, 405, 239, 10, 10
+    RTEXT           "10", -1, 415, 240, 10, 8
+    EDITTEXT        IDC_LARGE_FIRST + 9, 427, 238, 123, 12, ES_AUTOHSCROLL
+    LTEXT           "", IDC_HINT_LARGE, 405, 254, 140, 31
+
+    LTEXT           "", IDC_VERSION, 7, 292, 332, 9
+    CONTROL         "<a href=""https://github.com/fixsomebits/DigitalRainScreenSaver"">github.com/fixsomebits/DigitalRainScreenSaver</a>  -  <a href=""https://www.fixsomebits.net"">www.fixsomebits.net</a>", IDC_LINKS, "SysLink", WS_TABSTOP, 7, 302, 332, 10
+    PUSHBUTTON      "Defaults", IDC_DEFAULTS, 345, 294, 50, 14
+    PUSHBUTTON      "Test", IDC_TEST, 399, 294, 50, 14
+    DEFPUSHBUTTON   "OK", IDOK, 453, 294, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 507, 294, 50, 14
+END
